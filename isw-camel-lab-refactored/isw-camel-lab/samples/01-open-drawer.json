@@ -1,0 +1,8 @@
+{
+  "requestId": "REQ-001",
+  "instrumentId": "INST-01",
+  "operation": "OPEN_DRAWER",
+  "parameters": {
+    "drawerId": 1
+  }
+}

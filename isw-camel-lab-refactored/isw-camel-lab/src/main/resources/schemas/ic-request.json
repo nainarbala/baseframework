@@ -1,0 +1,100 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "correlationId",
+    "deviceId",
+    "command"
+  ],
+  "properties": {
+    "correlationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "deviceId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "enum": [
+            "OpenDrawer",
+            "CloseDrawer",
+            "StartRun",
+            "StopRun",
+            "GetStatus"
+          ]
+        },
+        "drawerNumber": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 1
+        },
+        "runId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "enum": [
+                  "OpenDrawer",
+                  "CloseDrawer"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "drawerNumber"
+            ],
+            "properties": {
+              "drawerNumber": {
+                "const": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "const": "StartRun"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "runId"
+            ],
+            "properties": {
+              "runId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

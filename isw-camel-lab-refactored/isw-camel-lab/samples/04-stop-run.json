@@ -1,0 +1,6 @@
+{
+  "requestId": "REQ-004",
+  "instrumentId": "INST-01",
+  "operation": "STOP_RUN",
+  "parameters": {}
+}

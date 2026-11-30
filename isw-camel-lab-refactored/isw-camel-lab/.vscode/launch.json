@@ -1,0 +1,68 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "ISW: local (no Docker)",
+      "request": "launch",
+      "mainClass": "com.example.isw.IswApplication",
+      "args": [
+        "--spring.profiles.active=local"
+      ],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "java",
+      "name": "ISW: RabbitMQ",
+      "request": "launch",
+      "mainClass": "com.example.isw.IswApplication",
+      "args": [
+        "--spring.profiles.active=rabbit"
+      ],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "java",
+      "name": "ISW: TCP lab",
+      "request": "launch",
+      "mainClass": "com.example.isw.IswApplication",
+      "args": [
+        "--spring.profiles.active=local,tcp"
+      ],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "java",
+      "name": "ISW: manager (RabbitMQ)",
+      "request": "launch",
+      "mainClass": "com.example.isw.IswApplication",
+      "args": [
+        "--spring.profiles.active=rabbit,manager-only",
+        "--server.port=8080"
+      ],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "java",
+      "name": "ISW: handler (RabbitMQ)",
+      "request": "launch",
+      "mainClass": "com.example.isw.IswApplication",
+      "args": [
+        "--spring.profiles.active=rabbit,handler-only",
+        "--server.port=8081"
+      ],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "java",
+      "name": "ISW: service (RabbitMQ)",
+      "request": "launch",
+      "mainClass": "com.example.isw.IswApplication",
+      "args": [
+        "--spring.profiles.active=rabbit,service-only",
+        "--server.port=8082"
+      ],
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

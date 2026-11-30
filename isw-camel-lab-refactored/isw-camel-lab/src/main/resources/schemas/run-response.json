@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "instrumentId",
+    "operation",
+    "status",
+    "message",
+    "drawerStatus",
+    "runStatus"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "instrumentId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "operation": {
+      "enum": [
+        "OPEN_DRAWER",
+        "CLOSE_DRAWER",
+        "START_RUN",
+        "STOP_RUN",
+        "GET_STATUS"
+      ]
+    },
+    "status": {
+      "enum": [
+        "SUCCESS",
+        "REJECTED"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "drawerStatus": {
+      "enum": [
+        "OPEN",
+        "CLOSED"
+      ]
+    },
+    "runStatus": {
+      "enum": [
+        "IDLE",
+        "RUNNING"
+      ]
+    }
+  }
+}

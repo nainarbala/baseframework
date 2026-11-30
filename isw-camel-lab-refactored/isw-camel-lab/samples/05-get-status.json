@@ -1,0 +1,6 @@
+{
+  "requestId": "REQ-005",
+  "instrumentId": "INST-01",
+  "operation": "GET_STATUS",
+  "parameters": {}
+}

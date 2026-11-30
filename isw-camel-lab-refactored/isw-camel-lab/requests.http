@@ -1,0 +1,133 @@
+@base = http://localhost:8080
+
+### 1. Open drawer
+POST {{base}}/api/commands
+Content-Type: application/json
+
+< ./samples/01-open-drawer.json
+
+### Wait for SUCCESS before sending the next dependent command
+GET {{base}}/api/commands/REQ-001
+
+### Try starting while drawer is open: expected REJECTED. Use a distinct ID.
+POST {{base}}/api/commands
+Content-Type: application/json
+
+{"requestId":"REQ-BAD-START","instrumentId":"INST-01","operation":"START_RUN","parameters":{"runId":"RUN-01"}}
+
+### Close drawer
+POST {{base}}/api/commands
+Content-Type: application/json
+
+< ./samples/02-close-drawer.json
+
+### Poll for completion
+GET {{base}}/api/commands/REQ-002
+
+### Start run
+POST {{base}}/api/commands
+Content-Type: application/json
+
+< ./samples/03-start-run.json
+
+### Poll for completion
+GET {{base}}/api/commands/REQ-003
+
+### Stop run
+POST {{base}}/api/commands
+Content-Type: application/json
+
+< ./samples/04-stop-run.json
+
+### Query current state
+POST {{base}}/api/commands
+Content-Type: application/json
+
+< ./samples/05-get-status.json
+
+### Invalid schema (400)
+POST {{base}}/api/commands
+Content-Type: application/json
+
+< ./samples/invalid.json
+
+### All commands
+GET {{base}}/api/commands
+
+### Route lifecycle status
+GET {{base}}/api/labs/routes
+
+### EIP exercise (replace choice with split, aggregate, wiretap, retry, etc.)
+POST {{base}}/api/labs/choice
+Content-Type: application/json
+
+{"message":"ERROR"}
+
+### Idempotent consumer: repeat this exact request
+POST {{base}}/api/labs/idempotent
+Content-Type: application/json
+
+{"id":"DEMO-1","message":"hello"}
+
+### Commit both tables
+POST {{base}}/api/labs/outbox-tx
+Content-Type: application/json
+
+{"id":"TX-OK","message":"synthetic event"}
+
+### Force rollback
+POST {{base}}/api/labs/outbox-tx
+Content-Type: application/json
+
+{"id":"TX-FAIL","message":"synthetic event","fail":true}
+
+### Inspect commands
+POST {{base}}/api/labs/db-list
+
+### Inspect outbox
+POST {{base}}/api/labs/outbox-list
+
+### Camel REST DSL
+GET {{base}}/camel-api/ping
+
+### Actuator
+GET {{base}}/actuator/health
+
+### Audit events
+GET {{base}}/api/labs/events
+
+### TCP requires tcp profile
+POST {{base}}/api/labs/tcp-demo
+Content-Type: application/json
+
+{"message":"Hello instrument simulator"}
+
+### Kafka requires external profile
+POST {{base}}/api/labs/kafka-demo
+Content-Type: application/json
+
+{"message":"Telemetry sample"}
+
+### JMS requires external profile
+POST {{base}}/api/labs/jms-demo
+Content-Type: application/json
+
+{"message":"JMS sample"}
+
+### SFTP requires external profile
+POST {{base}}/api/labs/sftp-demo
+Content-Type: application/json
+
+{"message":"Synthetic report"}
+
+### Topic 15: explicitly handled invalid input (no retry)
+POST {{base}}/api/labs/invalid-input
+Content-Type: application/json
+
+{"message":"synthetic invalid input"}
+
+### Topic 14: allowlisted dynamic endpoint
+POST {{base}}/api/labs/dynamic
+Content-Type: application/json
+
+{"target":"dashboard","message":"synthetic status"}

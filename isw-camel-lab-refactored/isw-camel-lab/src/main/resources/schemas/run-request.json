@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "instrumentId",
+    "operation",
+    "parameters"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "instrumentId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "operation": {
+      "enum": [
+        "OPEN_DRAWER",
+        "CLOSE_DRAWER",
+        "START_RUN",
+        "STOP_RUN",
+        "GET_STATUS"
+      ]
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "drawerId": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1
+        },
+        "runId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "enum": [
+              "OPEN_DRAWER",
+              "CLOSE_DRAWER"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "required": [
+              "drawerId"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "START_RUN"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "required": [
+              "runId"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "requestId": "REQ-003",
+  "instrumentId": "INST-01",
+  "operation": "START_RUN",
+  "parameters": {
+    "runId": "RUN-01"
+  }
+}

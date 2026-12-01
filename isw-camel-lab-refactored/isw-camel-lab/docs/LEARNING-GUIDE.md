@@ -24,9 +24,9 @@ Run Manager JSON             IC Service JSON
 | 2 | Internal architecture | `InstrumentRequestRoute` processor | Debug `e.getContext()`, `e.getMessage()`, `e.getExchangeId()`. Consumer → Exchange → processors → producer. |
 | 3 | CamelContext lifecycle | `LabController.routes` | GET `/api/labs/routes`; examine route IDs and state. Stop application to observe graceful shutdown. Try context.getRouteController().stopRoute/startRoute on a harmless lab timer in your debugger or a new exercise, never a live command route. |
 | 4 | RouteBuilder | `InstrumentRequestRoute`, `ChoiceFilterRoutes` | Set breakpoint in `configure()`, restart, then send two requests. Configure runs when routes are built, processors run on each message. |
-| 5 | Exchange, Message, headers, properties | `ExchangeInspectionRoutes` | POST `/api/labs/inspect` with `{"message":"hello"}`; inspect body/header/property/ID/thread. Compare request and response exchanges; correlation ID travels in JSON. |
+| 5 | Exchange, Message, headers, properties | `ExchangeInspectionRoutes`, `InOutDemoRoutes` | POST `/api/labs/inspect` with `{"message":"hello"}`; inspect body/header/property/ID/thread. POST `/api/labs/inout-demo` with `{"sku":"PUMP-42"}` and receive a synchronous reply. |
 | 6 | Components and endpoints | `application*.properties` | Compare `seda:request?...` and `spring-rabbitmq:isw.exchange?...` URI parts. Same DSL, distinct technology-specific endpoint. |
-| 7 | Producers and Consumers | `ManagerRoutes`, `CommandController` | Follow ProducerTemplate.sendBody, `from()` and `to()`. Main commands are InOnly. HTTP 202 is not hardware completion. |
+| 7 | Producers and Consumers | `ManagerRoutes`, `CommandController`, `InOutDemoRoutes` | Follow ProducerTemplate.sendBody, `from()` and `to()`. Main commands are InOnly. The isolated `inout-demo` waits for a reply. HTTP 202 is not hardware completion. |
 | 8 | Processor vs Bean | `InstrumentRequestRoute`, `ContractMapper` | Step through `.process(e -> ...)` and mapper `toIc()`. Processor manipulates Exchange; ordinary Java mapper translates contract. |
 | 9 | Spring Boot integration | `pom.xml`, `IswApplication`, `LabConfiguration` | Inspect injected CamelContext and ProducerTemplate, starters and Spring bean registry. |
 
@@ -97,7 +97,7 @@ Start with `tcp` profile. POST `/api/labs/tcp-demo` with `{"message":"hello"}` �
 | `from()` vs `to()`? | Consumer receives exchanges; producer sends exchanges to destinations. |
 | Exchange vs message? | Exchange contains processing metadata and message; message carries payload and headers. |
 | Can Exchange properties cross RabbitMQ? | Not automatically. Use agreed JSON fields or mapped headers. |
-| InOnly vs InOut? | One-way message exchange vs application request/reply; broker confirm is neither a business response nor hardware completion. |
+| InOnly vs InOut? | InOnly returns without a business reply; use it for events/commands whose result arrives independently. InOut waits for a reply on the same exchange; use it for synchronous lookups or validation. Broker confirms are neither business responses nor hardware completion. Try POST `/api/labs/inout-demo` with `{"sku":"PUMP-42"}`. |
 | How are different JSON contracts handled? | Validate source, deserialize DTO, stateless mapper, serialize, validate destination. |
 | Direct vs SEDA? | Direct invokes routes synchronously by default; SEDA queues in JVM, non-durable. |
 | How can a singleton bean be thread-safe? | No mutable per-request fields; immutable/local values; synchronize necessary shared state. |

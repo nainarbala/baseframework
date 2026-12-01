@@ -19,6 +19,14 @@ class LocalFlowTest {
     @Autowired RunStore store;
     @Autowired ObjectMapper mapper;
     @Autowired org.springframework.jdbc.core.JdbcTemplate jdbc;
+    @Test void inOutDemoReturnsSynchronousReply() {
+        Object result = template.requestBody("direct:inout-demo", "PUMP-42");
+        assertInstanceOf(Map.class, result);
+        Map<?, ?> reply = (Map<?, ?>) result;
+        assertEquals("PUMP-42", reply.get("sku"));
+        assertEquals(true, reply.get("available"));
+        assertEquals("demo-inventory", reply.get("source"));
+    }
     @Test void roundTripThroughFourAsyncQueues() throws Exception {
         // Use the same business ID across the four asynchronous SEDA queues.
         var req = new RunRequest("TEST-ROUNDTRIP","TEST-INST","OPEN_DRAWER",Map.of("drawerId",1));

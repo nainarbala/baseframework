@@ -68,7 +68,8 @@ com/example/isw/
 │   │   ├── ExceptionRoutes.java
 │   │   └── RetryRoutes.java
 │   ├── exchange/
-│   │   └── ExchangeInspectionRoutes.java
+│   │   ├── ExchangeInspectionRoutes.java
+│   │   └── InOutDemoRoutes.java
 │   ├── filetransfer/
 │   │   └── SftpRoutes.java
 │   ├── messaging/
@@ -104,9 +105,9 @@ Each leaf package has `package-info.java` with its responsibility and topic numb
 | 2 | Internal architecture | [InstrumentRequestRoute](../src/main/java/com/example/isw/ichandler/route/InstrumentRequestRoute.java), [ExchangeInspectionRoutes](../src/main/java/com/example/isw/labs/exchange/ExchangeInspectionRoutes.java) | Inspect Exchange and CamelContext at a processor breakpoint |
 | 3 | CamelContext lifecycle | [LabController](../src/main/java/com/example/isw/labs/api/LabController.java) | GET /api/labs/routes; observe start/stop in logs |
 | 4 | RouteBuilder | [InstrumentRequestRoute](../src/main/java/com/example/isw/ichandler/route/InstrumentRequestRoute.java), [InstrumentResponseRoute](../src/main/java/com/example/isw/ichandler/route/InstrumentResponseRoute.java) | Break in configure(), then send multiple requests |
-| 5 | Exchange / Message | [ExchangeInspectionRoutes](../src/main/java/com/example/isw/labs/exchange/ExchangeInspectionRoutes.java) | POST /api/labs/inspect |
+| 5 | Exchange / Message | [ExchangeInspectionRoutes](../src/main/java/com/example/isw/labs/exchange/ExchangeInspectionRoutes.java), [InOutDemoRoutes](../src/main/java/com/example/isw/labs/exchange/InOutDemoRoutes.java) | POST /api/labs/inspect; POST /api/labs/inout-demo to wait for a synchronous reply |
 | 6 | Components / endpoints | [RabbitTopology](../src/main/java/com/example/isw/config/messaging/RabbitTopology.java), [ManagerRoutes](../src/main/java/com/example/isw/runmanager/route/ManagerRoutes.java) | Compare local and rabbit endpoint properties |
-| 7 | Producer / consumer | [CommandController](../src/main/java/com/example/isw/runmanager/api/CommandController.java), [ManagerRoutes](../src/main/java/com/example/isw/runmanager/route/ManagerRoutes.java) | Follow ProducerTemplate, from(), to() |
+| 7 | Producer / consumer | [CommandController](../src/main/java/com/example/isw/runmanager/api/CommandController.java), [ManagerRoutes](../src/main/java/com/example/isw/runmanager/route/ManagerRoutes.java), [InOutDemoRoutes](../src/main/java/com/example/isw/labs/exchange/InOutDemoRoutes.java) | Compare one-way command publishing with a synchronous reply |
 | 8 | Processor / bean | [InstrumentRequestRoute](../src/main/java/com/example/isw/ichandler/route/InstrumentRequestRoute.java), [ContractMapper](../src/main/java/com/example/isw/ichandler/transform/ContractMapper.java) | Step through processor and plain Java mapper |
 | 9 | Spring Boot | [IswApplication](../src/main/java/com/example/isw/IswApplication.java), [LabConfiguration](../src/main/java/com/example/isw/config/LabConfiguration.java) | Inspect bean registration and component scanning |
 | 10 | Direct / SEDA / Timer / File | [DirectSedaRoutes](../src/main/java/com/example/isw/labs/components/DirectSedaRoutes.java), [TimerFileRoutes](../src/main/java/com/example/isw/labs/components/TimerFileRoutes.java) | direct-demo, async-demo, heartbeat, local inbox |

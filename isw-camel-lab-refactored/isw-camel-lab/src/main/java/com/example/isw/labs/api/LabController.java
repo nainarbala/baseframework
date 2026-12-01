@@ -38,6 +38,7 @@ public class LabController {
             Object result = switch (name) {
                 case "inspect", "direct-demo", "async-demo", "choice", "filter", "multicast", "wiretap", "recipient", "retry", "invalid-input" ->
                     template.requestBody("direct:" + name, message);
+                case "inout-demo" -> template.requestBody("direct:inout-demo", String.valueOf(data.getOrDefault("sku", message)));
                 case "split" -> template.requestBody("direct:split", List.of("INST-01", "INST-02", "INST-03"));
                 case "aggregate" -> {
                     // Send two messages with the same correlation key for aggregation.
